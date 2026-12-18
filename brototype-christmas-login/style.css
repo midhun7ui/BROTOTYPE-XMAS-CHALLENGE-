@@ -1,0 +1,1409 @@
+/* ==========================================================================
+   BROTOTYPE – Premium Christmas Student Login Page (Pure HTML5 + CSS3)
+   ========================================================================== */
+
+:root {
+  --midnight-navy: #071A35;
+  --deep-blue: #10294B;
+  --snow-white: #F4F8FF;
+  --christmas-red: #C51E48;
+  --christmas-red-deep: #8C1030;
+  --golden-lights: #FFD477;
+  --gold-rich: #E0A526;
+  --pine-green: #087C50;
+  --ice-blue: #B9DDF8;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--midnight-navy);
+  color: var(--snow-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   THREE-LAYER SNOWFALL SYSTEM (Pauses while any input has focus)
+   ========================================================================== */
+.snow-layer {
+  position: fixed;
+  inset: -10vh 0 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snow-back  { z-index: 5;  opacity: 0.55; }
+.snow-mid   { z-index: 22; opacity: 0.72; }
+.snow-front { z-index: 40; opacity: 0.56; }
+
+.snow-layer i {
+  position: absolute;
+  top: -16px;
+  left: calc(var(--x, 10) * 1%);
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, var(--ice-blue) 65%, transparent 100%);
+  box-shadow: 0 0 6px rgba(185, 221, 248, 0.75);
+  will-change: transform;
+  animation: snow-drift var(--d, 12s) linear var(--del, 0s) infinite;
+  animation-play-state: running;
+}
+
+/* Layer 1: Tiny fast background snow */
+.snow-back i:nth-child(1)  { --x: 4;  --s: 3px; --d: 7.5s; --del: -2s; }
+.snow-back i:nth-child(2)  { --x: 11; --s: 2.5px; --d: 8.4s; --del: -5s; }
+.snow-back i:nth-child(3)  { --x: 18; --s: 3px; --d: 7.8s; --del: -1s; }
+.snow-back i:nth-child(4)  { --x: 25; --s: 2.5px; --d: 9s;   --del: -6s; }
+.snow-back i:nth-child(5)  { --x: 33; --s: 3px; --d: 8.1s; --del: -3.5s; }
+.snow-back i:nth-child(6)  { --x: 41; --s: 2.5px; --d: 7.2s; --del: -4.2s; }
+.snow-back i:nth-child(7)  { --x: 49; --s: 3px; --d: 8.8s; --del: -7s; }
+.snow-back i:nth-child(8)  { --x: 56; --s: 2.5px; --d: 7.6s; --del: -1.8s; }
+.snow-back i:nth-child(9)  { --x: 63; --s: 3px; --d: 8.5s; --del: -5.4s; }
+.snow-back i:nth-child(10) { --x: 71; --s: 2.5px; --d: 7.9s; --del: -2.9s; }
+.snow-back i:nth-child(11) { --x: 78; --s: 3px; --d: 8.7s; --del: -6.2s; }
+.snow-back i:nth-child(12) { --x: 84; --s: 2.5px; --d: 7.4s; --del: -3.1s; }
+.snow-back i:nth-child(13) { --x: 90; --s: 3px; --d: 8.9s; --del: -4.8s; }
+.snow-back i:nth-child(14) { --x: 96; --s: 2.5px; --d: 8.2s; --del: -0.9s; }
+.snow-back i:nth-child(15) { --x: 14; --s: 3px; --d: 9.2s; --del: -7.6s; }
+.snow-back i:nth-child(16) { --x: 67; --s: 3px; --d: 8s;   --del: -4.4s; }
+
+/* Layer 2: Medium moderate snow */
+.snow-mid i:nth-child(1)  { --x: 7;  --s: 5px; --d: 12.2s; --del: -3s; }
+.snow-mid i:nth-child(2)  { --x: 16; --s: 5.5px; --d: 13.5s; --del: -8s; }
+.snow-mid i:nth-child(3)  { --x: 24; --s: 4.5px; --d: 11.4s; --del: -5s; }
+.snow-mid i:nth-child(4)  { --x: 35; --s: 5.5px; --d: 14s;   --del: -10s; }
+.snow-mid i:nth-child(5)  { --x: 44; --s: 5px; --d: 12.8s; --del: -1.5s; }
+.snow-mid i:nth-child(6)  { --x: 53; --s: 5.5px; --d: 13.2s; --del: -6.5s; }
+.snow-mid i:nth-child(7)  { --x: 62; --s: 4.5px; --d: 11.8s; --del: -9s; }
+.snow-mid i:nth-child(8)  { --x: 73; --s: 5.5px; --d: 13.9s; --del: -2.4s; }
+.snow-mid i:nth-child(9)  { --x: 82; --s: 5px; --d: 12.5s; --del: -7.2s; }
+.snow-mid i:nth-child(10) { --x: 92; --s: 5.5px; --d: 14.2s; --del: -4.6s; }
+.snow-mid i:nth-child(11) { --x: 29; --s: 5px; --d: 12.9s; --del: -11s; }
+.snow-mid i:nth-child(12) { --x: 88; --s: 4.5px; --d: 11.9s; --del: -5.8s; }
+
+/* Layer 3: Larger slow snowflakes with horizontal drift */
+.snow-front i {
+  animation-name: snow-drift-slow;
+}
+.snow-front i:nth-child(1)  { --x: 3;  --s: 8px; --d: 18s;  --del: -4s; }
+.snow-front i:nth-child(2)  { --x: 19; --s: 7px; --d: 19.5s; --del: -10s; }
+.snow-front i:nth-child(3)  { --x: 31; --s: 8.5px; --d: 17.5s; --del: -6s; }
+.snow-front i:nth-child(4)  { --x: 47; --s: 7.5px; --d: 21s;  --del: -13s; }
+.snow-front i:nth-child(5)  { --x: 58; --s: 8px; --d: 18.8s; --del: -2.5s; }
+.snow-front i:nth-child(6)  { --x: 69; --s: 7px; --d: 20s;  --del: -8.5s; }
+.snow-front i:nth-child(7)  { --x: 79; --s: 8.5px; --d: 17.2s; --del: -14s; }
+.snow-front i:nth-child(8)  { --x: 87; --s: 7.5px; --d: 19.2s; --del: -5.5s; }
+.snow-front i:nth-child(9)  { --x: 95; --s: 8px; --d: 18.4s; --del: -11.2s; }
+.snow-front i:nth-child(10) { --x: 12; --s: 7.5px; --d: 20.5s; --del: -7.1s; }
+
+@keyframes snow-drift {
+  0%   { transform: translate3d(0, -10px, 0); }
+  50%  { transform: translate3d(16px, 56vh, 0); }
+  100% { transform: translate3d(-10px, 118vh, 0); }
+}
+
+@keyframes snow-drift-slow {
+  0%   { transform: translate3d(0, -16px, 0) rotate(0deg); }
+  50%  { transform: translate3d(34px, 56vh, 0) rotate(180deg); }
+  100% { transform: translate3d(-18px, 118vh, 0) rotate(360deg); }
+}
+
+/* Pause ALL snowfall layers whenever an input receives focus; resume on blur */
+body:has(input:focus) .snow-layer i {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   MAIN SPLIT-SCREEN LAYOUT (Exact 50/50 Split)
+   ========================================================================== */
+.page-shell {
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(165deg, #06152c 0%, var(--midnight-navy) 55%, #0b2244 100%);
+}
+
+/* ==========================================================================
+   LEFT PANEL — CHRISTMAS LEARNING WORLD
+   ========================================================================== */
+.festive-side {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 34px 36px;
+  overflow: hidden;
+  border-radius: 0 36px 36px 0;
+  color: var(--snow-white);
+  background-color: var(--midnight-navy);
+  background-image:
+    radial-gradient(circle at 22% 14%, rgba(255, 212, 119, 0.12), transparent 36%),
+    radial-gradient(circle at 50% 48%, rgba(28, 72, 133, 0.42), transparent 56%),
+    radial-gradient(circle at 82% 86%, rgba(8, 124, 80, 0.14), transparent 40%),
+    linear-gradient(rgba(185, 221, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(185, 221, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(180deg, #06142a 0%, var(--midnight-navy) 48%, var(--deep-blue) 100%);
+  background-size: auto, auto, auto, 42px 42px, 42px 42px, auto;
+  box-shadow: 14px 0 44px rgba(7, 26, 53, 0.28);
+}
+
+/* Top Golden-Wire Hanging Bulbs */
+.left-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 155px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.left-garland-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wire-gold {
+  fill: none;
+  stroke: #d79c2e;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.88;
+}
+
+.bulb ellipse {
+  animation: bulb-twinkle 2.6s ease-in-out infinite alternate;
+}
+
+.bulb.d1 ellipse { animation-delay: 0s; }
+.bulb.d2 ellipse { animation-delay: 0.5s; animation-duration: 2.2s; }
+.bulb.d3 ellipse { animation-delay: 1s; animation-duration: 3s; }
+.bulb.d4 ellipse { animation-delay: 1.5s; animation-duration: 2.4s; }
+.bulb.d5 ellipse { animation-delay: 2s; animation-duration: 2.8s; }
+
+.bulb-red ellipse {
+  fill: #e83660;
+  filter: drop-shadow(0 0 8px rgba(232, 54, 96, 0.9)) drop-shadow(0 0 18px rgba(197, 30, 72, 0.65));
+}
+
+.bulb-gold ellipse {
+  fill: var(--golden-lights);
+  filter: drop-shadow(0 0 8px rgba(255, 212, 119, 0.95)) drop-shadow(0 0 18px rgba(224, 165, 38, 0.7));
+}
+
+.bulb-green ellipse {
+  fill: #17b377;
+  filter: drop-shadow(0 0 8px rgba(23, 179, 119, 0.9)) drop-shadow(0 0 18px rgba(8, 124, 80, 0.65));
+}
+
+.bulb-white ellipse {
+  fill: #fff7dc;
+  filter: drop-shadow(0 0 8px rgba(255, 247, 220, 0.95)) drop-shadow(0 0 16px rgba(255, 212, 119, 0.65));
+}
+
+@keyframes bulb-twinkle {
+  0%   { opacity: 0.74; }
+  100% { opacity: 1; }
+}
+
+/* Corner Pine Boughs & Swaying Ornaments */
+.corner-bough {
+  position: absolute;
+  width: 230px;
+  height: 210px;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.corner-bough--tr { top: -2px; right: -2px; }
+.corner-bough--bl { bottom: -4px; left: -4px; }
+
+.corner-bough svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ornament-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: ornament-swing 4.5s ease-in-out infinite alternate;
+}
+
+.ornament-sway--slow {
+  animation-duration: 5.8s;
+  animation-delay: -1.5s;
+}
+
+@keyframes ornament-swing {
+  0%   { transform: rotate(-3.2deg); }
+  100% { transform: rotate(3.2deg); }
+}
+
+/* Ambient Stars, Mini Bauble & Snow Crystals */
+.left-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.star-deco,
+.flake-deco {
+  position: absolute;
+}
+
+.star-deco {
+  width: 22px;
+  height: 22px;
+  animation: star-pulse 3.2s ease-in-out infinite alternate;
+}
+
+.star-deco.s1 { top: 21%; left: 16%; width: 16px; height: 16px; }
+.star-deco.s2 { top: 41%; right: 12%; width: 22px; height: 22px; animation-delay: 1s; }
+.star-deco.s3 { bottom: 26%; left: 12%; width: 15px; height: 15px; animation-delay: 2s; }
+.star-deco.s4 { bottom: 20%; right: 18%; width: 20px; height: 20px; animation-delay: 0.6s; }
+
+.flake-deco {
+  color: rgba(185, 221, 248, 0.56);
+  animation: flake-spin 22s linear infinite;
+}
+
+.flake-deco.f1 { top: 38%; left: 7%; width: 32px; height: 32px; }
+.flake-deco.f2 { top: 32%; right: 7%; width: 24px; height: 24px; animation-duration: 28s; }
+.flake-deco.f3 { bottom: 30%; right: 10%; width: 24px; height: 24px; animation-direction: reverse; }
+.flake-deco.f4 { bottom: 8%; right: 12%; width: 34px; height: 34px; animation-duration: 26s; }
+
+.mini-hanging-bauble {
+  position: absolute;
+  top: 48%;
+  left: 14%;
+  width: 22px;
+  height: 44px;
+  transform-origin: top center;
+  animation: ornament-swing 5s ease-in-out infinite alternate;
+}
+
+@keyframes star-pulse {
+  0%   { opacity: 0.42; transform: scale(0.86); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes flake-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* BROTOTYPE Christmas Logo */
+.brand-row {
+  position: relative;
+  z-index: 12;
+  width: max-content;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-logo-img {
+  display: block;
+  width: clamp(175px, 16vw, 224px);
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+}
+
+/* Learning Benefits Showcase */
+.benefits-showcase {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 26px 0 8px;
+}
+
+.benefits-heading {
+  text-align: center;
+}
+
+.benefits-heading .eyebrow {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ice-blue);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.benefits-heading h2 {
+  font-size: clamp(1.9rem, 2.5vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff3cc 0%, var(--golden-lights) 48%, #d68e1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(255, 212, 119, 0.25));
+}
+
+.benefits-card-stage {
+  perspective: 1100px;
+  width: min(365px, 88%);
+}
+
+.benefits-card {
+  position: relative;
+  padding: 18px 14px 14px;
+  border-radius: 28px;
+  background: linear-gradient(165deg, #ffffff 0%, #f1f6fd 100%);
+  border: 2px solid rgba(185, 221, 248, 0.72);
+  box-shadow:
+    0 0 46px rgba(224, 165, 38, 0.24),
+    0 24px 50px rgba(4, 12, 26, 0.62),
+    inset 0 2px 0 #ffffff;
+  transform-style: preserve-3d;
+  animation: card-float-a 7s ease-in-out infinite alternate;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.benefits-card:hover {
+  transform: translate3d(0, -6px, 18px) rotate(-1deg) rotateY(4deg);
+  box-shadow: 0 32px 60px rgba(4, 12, 26, 0.68);
+}
+
+@keyframes card-float-a {
+  0%   { transform: rotate(-3deg) rotateY(-3deg) rotateX(2deg) translateY(0px); }
+  100% { transform: rotate(-1.8deg) rotateY(3deg) rotateX(-2deg) translateY(-7px); }
+}
+
+.card-holly {
+  position: absolute;
+  width: 48px;
+  height: 42px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.card-holly--tl { top: -16px; left: -12px; transform: rotate(-12deg); }
+
+.card-rays {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  top: -18px;
+  right: -30px;
+  pointer-events: none;
+}
+
+.card-rays--bl {
+  top: auto;
+  right: auto;
+  bottom: -16px;
+  left: -30px;
+}
+
+.benefits-scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chat-bubble-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubble-bob 3.8s ease-in-out infinite alternate;
+}
+
+.chat-bubble-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubble-bob 4.4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes bubble-bob {
+  0%   { transform: translateY(0px); }
+  100% { transform: translateY(-5px); }
+}
+
+/* White Information Card */
+.info-card {
+  position: relative;
+  width: min(355px, 86%);
+  padding: 20px 26px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #ffffff 0%, #f4f8ff 100%);
+  color: var(--midnight-navy);
+  text-align: center;
+  border: 1.5px solid rgba(185, 221, 248, 0.75);
+  box-shadow: 0 20px 42px rgba(4, 12, 26, 0.45);
+  animation: card-float-b 7.4s ease-in-out infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+@keyframes card-float-b {
+  0%   { transform: rotate(2.6deg) rotateY(3deg) translateY(0px); }
+  100% { transform: rotate(1.4deg) rotateY(-3deg) translateY(-6px); }
+}
+
+.info-holly {
+  position: absolute;
+  width: 46px;
+  height: 40px;
+  pointer-events: none;
+}
+
+.info-holly--tr { top: -15px; right: -12px; transform: rotate(14deg); }
+.info-holly--bl { bottom: -14px; left: -12px; transform: rotate(-165deg); }
+
+.info-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--midnight-navy);
+  margin-bottom: 6px;
+}
+
+.info-card p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #364b68;
+}
+
+/* ==========================================================================
+   RIGHT PANEL — DARK MIDNIGHT FROST LOGIN ENVIRONMENT
+   ========================================================================== */
+.login-side {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 196px 32px 58px;
+  overflow: hidden;
+  perspective: 1100px;
+  background:
+    radial-gradient(circle at 86% 82%, rgba(224, 165, 38, 0.22) 0%, transparent 32%),
+    radial-gradient(circle at 18% 82%, rgba(185, 221, 248, 0.14) 0%, transparent 34%),
+    radial-gradient(circle at 78% 22%, rgba(185, 221, 248, 0.12) 0%, transparent 38%),
+    radial-gradient(circle at 52% 48%, rgba(22, 54, 102, 0.45) 0%, transparent 56%),
+    linear-gradient(180deg, #051329 0%, var(--midnight-navy) 52%, #0a1f3f 100%);
+}
+
+/* Compulsory Top Validation Lights (Two Independent Strings) */
+.validation-lights-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 16;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.lights {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.right-wire-svg {
+  width: 100%;
+  max-width: 260px;
+  height: 54px;
+  overflow: visible;
+}
+
+/* OFF initially */
+.vbulb ellipse {
+  fill: #1b3155;
+  stroke: rgba(185, 221, 248, 0.24);
+  stroke-width: 0.9;
+  transition: fill 0.35s ease, filter 0.35s ease, stroke 0.35s ease;
+}
+
+.lights-tag {
+  margin-top: -5px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  color: #8faac9;
+  background: rgba(7, 26, 53, 0.85);
+  border: 1px solid rgba(185, 221, 248, 0.2);
+  padding: 2px 9px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+body:has(#phone:valid) .lights-phone .lights-tag {
+  color: var(--golden-lights);
+  background: rgba(224, 165, 38, 0.16);
+  border-color: var(--gold-rich);
+  box-shadow: 0 0 14px rgba(255, 212, 119, 0.4);
+}
+
+body:has(#phone:valid) .lights-phone .vb-a ellipse {
+  fill: #e83660;
+  stroke: #ffdce5;
+  filter: drop-shadow(0 0 6px rgba(197, 30, 72, 0.85));
+}
+
+body:has(#phone:valid) .lights-phone .vb-b ellipse {
+  fill: var(--golden-lights);
+  stroke: #fff7dc;
+  filter: drop-shadow(0 0 6px rgba(224, 165, 38, 0.9));
+}
+
+body:has(#phone:valid) .lights-phone .vb-c ellipse {
+  fill: #14a66d;
+  stroke: #d7faec;
+  filter: drop-shadow(0 0 6px rgba(8, 124, 80, 0.85));
+}
+
+body:has(#phone:valid) .lights-phone .vb-d ellipse {
+  fill: #fff4c4;
+  stroke: var(--golden-lights);
+  filter: drop-shadow(0 0 6px rgba(255, 212, 119, 0.9));
+}
+
+body:has(#password:valid) .lights-password .lights-tag {
+  color: #ffffff;
+  background: var(--christmas-red);
+  border-color: var(--christmas-red-deep);
+  box-shadow: 0 0 14px rgba(197, 30, 72, 0.4);
+}
+
+body:has(#password:valid) .lights-password .vb-a ellipse {
+  fill: var(--golden-lights);
+  stroke: #fff7dc;
+  filter: drop-shadow(0 0 6px rgba(224, 165, 38, 0.9));
+}
+
+body:has(#password:valid) .lights-password .vb-b ellipse {
+  fill: #e83660;
+  stroke: #ffdce5;
+  filter: drop-shadow(0 0 6px rgba(197, 30, 72, 0.85));
+}
+
+body:has(#password:valid) .lights-password .vb-c ellipse {
+  fill: #fff4c4;
+  stroke: var(--golden-lights);
+  filter: drop-shadow(0 0 6px rgba(255, 212, 119, 0.9));
+}
+
+body:has(#password:valid) .lights-password .vb-d ellipse {
+  fill: #14a66d;
+  stroke: #d7faec;
+  filter: drop-shadow(0 0 6px rgba(8, 124, 80, 0.85));
+}
+
+/* ==========================================================================
+   5. HANGING 3D PROGRAMMING LANGUAGE ORNAMENTS (Ceiling Golden Strings)
+   ========================================================================== */
+.ornament-ceiling {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 195px;
+  pointer-events: none;
+  z-index: 14;
+  transform-style: preserve-3d;
+}
+
+.tech-ornament {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: orn-pendulum 4.6s ease-in-out infinite alternate;
+}
+
+.orn-string {
+  width: 1.5px;
+  height: var(--str, 92px);
+  background: linear-gradient(180deg, rgba(215, 156, 46, 0.35), var(--gold-rich));
+}
+
+.orn-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+.orn-cap {
+  width: 10px;
+  height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, #9e620b, var(--golden-lights), #9e620b);
+  border: 0.8px solid rgba(7, 26, 53, 0.25);
+  margin-bottom: -1px;
+  z-index: 2;
+}
+
+.orn-hat {
+  position: absolute;
+  top: -17px;
+  left: -9px;
+  width: 36px;
+  height: 27px;
+  z-index: 4;
+  filter: drop-shadow(0 3px 5px rgba(7, 26, 53, 0.24));
+}
+
+.orn-tile {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 5px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #163360 0%, #09172e 100%);
+  border: 1.5px solid rgba(185, 221, 248, 0.35);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Glossy glass reflection sheen across ornament tile */
+.orn-tile::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.orn-tile svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Staggered horizontal positions, string lengths & gentle swing timings */
+.orn-react  { left: 17%; --str: 106px; animation-duration: 4.8s; animation-delay: -0.4s; }
+.orn-js     { left: 28%; --str: 78px;  animation-duration: 5.4s; animation-delay: -1.6s; }
+.orn-python { left: 39%; --str: 112px; animation-duration: 4.4s; animation-delay: -2.7s; }
+.orn-django { left: 49%; --str: 70px;  animation-duration: 5.8s; animation-delay: -0.9s; }
+.orn-node   { left: 59%; --str: 104px; animation-duration: 5s;   animation-delay: -3.2s; }
+.orn-ts     { left: 70%; --str: 80px;  animation-duration: 4.6s; animation-delay: -1.9s; }
+.orn-git    { left: 80%; --str: 110px; animation-duration: 5.5s; animation-delay: -2.3s; }
+
+@keyframes orn-pendulum {
+  0%   { transform: rotate(-4deg) rotateY(-8deg); }
+  100% { transform: rotate(4deg) rotateY(8deg); }
+}
+
+.react-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flake-spin 8s linear infinite;
+}
+
+/* Right-Panel Ambient Decorations */
+.right-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.r-flake {
+  position: absolute;
+  color: rgba(154, 196, 232, 0.65);
+  animation: flake-spin 24s linear infinite;
+}
+
+.rf1 { top: 14%; left: 16%; width: 26px; height: 26px; }
+.rf2 { top: 21%; right: 10%; width: 28px; height: 28px; animation-direction: reverse; }
+.rf3 { bottom: 16%; left: 44%; width: 32px; height: 32px; }
+
+.r-star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  animation: star-pulse 3s ease-in-out infinite alternate;
+}
+
+.rs1 { top: 34%; left: 12%; }
+.rs2 { top: 48%; right: 8%; animation-delay: 1.2s; }
+
+.r-cane {
+  position: absolute;
+  top: 29%;
+  right: 8%;
+  width: 28px;
+  height: 48px;
+  transform: rotate(16deg);
+  animation: ornament-swing 5s ease-in-out infinite alternate;
+}
+
+.r-holly {
+  position: absolute;
+  top: 56%;
+  left: 9%;
+  width: 46px;
+  height: 40px;
+  transform: rotate(-10deg);
+}
+
+/* ==========================================================================
+   6. CENTERED LOGIN FORM (Exact Hierarchy & Input Proportions)
+   ========================================================================== */
+.login-card {
+  position: relative;
+  z-index: 15;
+  width: min(390px, 100%);
+  text-align: center;
+}
+
+.wave-badge {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 8px;
+}
+
+.wave-hand-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hand-pivot {
+  transform-box: fill-box;
+  transform-origin: 50% 82%;
+  animation: hand-wave 2.6s ease-in-out infinite;
+}
+
+@keyframes hand-wave {
+  0%, 100% { transform: rotate(0deg); }
+  20%      { transform: rotate(11deg); }
+  40%      { transform: rotate(-7deg); }
+  60%      { transform: rotate(9deg); }
+  80%      { transform: rotate(-4deg); }
+}
+
+.login-card h1 {
+  font-size: clamp(1.5rem, 2.1vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--snow-white);
+  margin-bottom: 6px;
+}
+
+.intro {
+  font-size: 0.84rem;
+  color: #9db7d5;
+  margin-bottom: 24px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--snow-white);
+  padding-left: 4px;
+}
+
+.phone-field,
+.password-field {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1.5px solid rgba(185, 221, 248, 0.28);
+  background: rgba(234, 244, 255, 0.09);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.28), 0 6px 18px rgba(0, 0, 0, 0.24);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+  overflow: hidden;
+}
+
+.phone-field {
+  border-color: rgba(224, 165, 38, 0.78);
+}
+
+.password-field {
+  position: relative;
+}
+
+.phone-field:focus-within,
+.password-field:focus-within {
+  border-color: var(--golden-lights);
+  background: rgba(234, 244, 255, 0.14);
+  box-shadow: 0 0 0 3px rgba(224, 165, 38, 0.25), 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.country-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  padding: 0 12px 0 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--snow-white);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.flag-svg {
+  width: 21px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--ice-blue);
+  margin-left: 2px;
+}
+
+.phone-field input,
+.password-field input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--snow-white);
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  padding: 0 16px 0 6px;
+}
+
+.password-field input {
+  padding: 0 46px 0 18px;
+}
+
+.phone-field input::placeholder,
+.password-field input::placeholder {
+  color: rgba(234, 244, 255, 0.45);
+}
+
+.eye-icon {
+  position: absolute;
+  right: 16px;
+  width: 20px;
+  height: 20px;
+  color: var(--snow-white);
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.phone-field:has(#phone:valid),
+.password-field:has(#password:valid) {
+  border-color: var(--gold-rich);
+}
+
+.phone-field:has(#phone:not(:placeholder-shown):invalid),
+.phone-field:has(#phone:user-invalid) {
+  border-color: #f04872;
+  box-shadow: 0 0 0 3px rgba(197, 30, 72, 0.28);
+}
+
+.phone-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-left: 6px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #ff6e91;
+  transition: opacity 0.2s ease, max-height 0.2s ease;
+}
+
+.err-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--christmas-red);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.field-group:has(#phone:not(:placeholder-shown):invalid) .phone-error,
+.field-group:has(#phone:user-invalid) .phone-error {
+  max-height: 2rem;
+  opacity: 1;
+}
+
+.password-hint {
+  font-size: 0.73rem;
+  color: rgba(185, 221, 248, 0.62);
+  padding-left: 6px;
+  transition: color 0.2s ease;
+}
+
+.field-group:has(#password:not(:placeholder-shown):invalid) .password-hint,
+.field-group:has(#password:user-invalid) .password-hint {
+  color: #ff7f9f;
+}
+
+.field-group:has(#password:valid) .password-hint {
+  color: var(--golden-lights);
+}
+
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -4px;
+}
+
+.forgot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-rich);
+  text-decoration: none;
+}
+
+.forgot:hover {
+  color: var(--golden-lights);
+  text-decoration: underline;
+}
+
+.q-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(224, 165, 38, 0.75);
+  color: var(--golden-lights);
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.submit-wrap {
+  margin-top: 6px;
+  width: 100%;
+}
+
+.login-button {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d12451 0%, var(--christmas-red) 52%, var(--christmas-red-deep) 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 12px 24px rgba(197, 30, 72, 0.36);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.32),
+    0 16px 30px rgba(197, 30, 72, 0.45);
+}
+
+.login-button:active {
+  transform: translateY(0px);
+}
+
+.btn-flake {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  color: rgba(255, 255, 255, 0.26);
+  pointer-events: none;
+}
+
+.btn-flake--l { left: 16px; top: 8px; }
+.btn-flake--r { right: 26px; bottom: 8px; width: 18px; height: 18px; }
+
+.btn-holly {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  width: 34px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.login-form:invalid .submit-wrap {
+  cursor: not-allowed;
+}
+
+.login-form:invalid .login-button {
+  opacity: 0.48;
+  pointer-events: none;
+  filter: saturate(0.55);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   7. BOTTOM-RIGHT CHRISTMAS TREE + PROGRAMMING GIFTS
+   ========================================================================== */
+.tree-scene {
+  position: fixed;
+  right: 14px;
+  bottom: 8px;
+  width: min(255px, 18.5vw);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.tree-star-glow {
+  position: absolute;
+  top: -16%;
+  left: 50%;
+  width: 68%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 214, 0.92) 0%, rgba(224, 165, 38, 0.45) 34%, rgba(224, 165, 38, 0) 72%);
+  pointer-events: none;
+  animation: candleGlow 3.2s ease-in-out infinite alternate;
+}
+
+.christmas-tree-img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.46));
+}
+
+@keyframes candleGlow {
+  0%   { opacity: 0.7; transform: translateX(-50%) scale(0.94); }
+  100% { opacity: 1;   transform: translateX(-50%) scale(1.08); }
+}
+
+/* Pure-CSS :target Modals */
+.css-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 16, 36, 0.82);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.css-modal:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: min(400px, 100%);
+  padding: 26px 24px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, var(--deep-blue), var(--midnight-navy));
+  border: 1.5px solid rgba(224, 165, 38, 0.65);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+.modal-card h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--golden-lights);
+  margin-bottom: 8px;
+}
+
+.modal-card p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ice-blue);
+  margin-bottom: 18px;
+}
+
+.modal-close {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--christmas-red);
+  border: 1px solid var(--gold-rich);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN — TABLET & 375px MOBILE
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .tree-scene {
+    width: 195px;
+    right: 8px;
+  }
+
+  .login-side {
+    padding: 180px 24px 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .festive-side {
+    min-height: auto;
+    border-radius: 0 0 28px 28px;
+    padding: 22px 18px 26px;
+    gap: 16px;
+  }
+
+  .corner-bough--tr {
+    width: 140px;
+    height: 130px;
+  }
+
+  .corner-bough--bl,
+  .flake-deco,
+  .card-rays,
+  .mini-hanging-bauble {
+    display: none;
+  }
+
+  .benefits-showcase {
+    padding: 14px 0 4px;
+    gap: 16px;
+  }
+
+  .login-side {
+    min-height: auto;
+    padding: 175px 20px 28px;
+  }
+
+  .tree-scene {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 185px;
+    margin: 18px auto 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .tree-scene {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 170px;
+    margin: 16px auto 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .festive-side {
+    padding: 18px 14px 20px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .left-garland {
+    height: 92px;
+  }
+
+  .brand-logo-img {
+    width: 162px;
+  }
+
+  .benefits-showcase {
+    padding: 4px 0 0;
+    gap: 12px;
+  }
+
+  .benefits-heading .eyebrow {
+    font-size: 0.8rem;
+  }
+
+  .benefits-heading h2 {
+    font-size: 1.45rem;
+  }
+
+  .benefits-card-stage,
+  .info-card {
+    width: 92%;
+    max-width: 280px;
+  }
+
+  .benefits-card {
+    padding: 12px 12px 10px;
+    border-radius: 18px;
+  }
+
+  .info-card {
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .info-card h3 { font-size: 0.92rem; }
+  .info-card p  { font-size: 0.76rem; }
+
+  .login-side {
+    padding: 148px 16px 24px;
+  }
+
+  .validation-lights-bar {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .right-wire-svg {
+    height: 38px;
+  }
+
+  .lights-tag {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    padding: 2px 6px;
+  }
+
+  .ornament-ceiling {
+    height: 135px;
+  }
+
+  .orn-tile {
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .orn-hat {
+    top: -13px;
+    left: -7px;
+    width: 28px;
+    height: 21px;
+  }
+
+  .orn-react  { left: 6%;  --str: 74px; }
+  .orn-js     { left: 19%; --str: 56px; }
+  .orn-python { left: 32%; --str: 76px; }
+  .orn-django { left: 45%; --str: 54px; }
+  .orn-node   { left: 58%; --str: 74px; }
+  .orn-ts     { left: 71%; --str: 58px; }
+  .orn-git    { left: 84%; --str: 76px; }
+
+  .r-cane,
+  .r-holly,
+  .snow-front {
+    display: none;
+  }
+
+  .wave-badge {
+    width: 54px;
+    height: 54px;
+  }
+
+  .login-card h1 {
+    font-size: 1.4rem;
+  }
+
+  .intro {
+    font-size: 0.8rem;
+    margin-bottom: 18px;
+  }
+
+  .phone-field,
+  .password-field,
+  .login-button {
+    height: 46px;
+  }
+
+  .tree-scene {
+    width: 170px;
+    margin: 16px auto 0;
+  }
+}
+
+/* Accessibility: respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
