@@ -165,64 +165,86 @@ body:has(input:focus) .snow-layer i {
   box-shadow: 14px 0 44px rgba(7, 26, 53, 0.28);
 }
 
-/* Top Golden-Wire Hanging Bulbs */
-.left-garland {
+/* Full-Viewport Continuous Christmas Garland (Top Overlay Across Both Panels) */
+.top-garland-layer {
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  height: 155px;
+  width: 100%;
+  overflow: hidden;
   pointer-events: none;
-  z-index: 6;
+  z-index: 9;
 }
 
-.left-garland-svg {
+.top-garland-svg {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
 }
 
-.wire-gold {
-  fill: none;
-  stroke: #d79c2e;
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0.88;
+.garland-bulb-glows {
+  mix-blend-mode: screen;
 }
 
-.bulb ellipse {
-  animation: bulb-twinkle 2.6s ease-in-out infinite alternate;
+.gbulb {
+  --glow: rgba(255, 212, 119, 0.9);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: var(--anim, gbulb-breathe) var(--dur, 3.2s) ease-in-out var(--delay, 0s) infinite;
 }
 
-.bulb.d1 ellipse { animation-delay: 0s; }
-.bulb.d2 ellipse { animation-delay: 0.5s; animation-duration: 2.2s; }
-.bulb.d3 ellipse { animation-delay: 1s; animation-duration: 3s; }
-.bulb.d4 ellipse { animation-delay: 1.5s; animation-duration: 2.4s; }
-.bulb.d5 ellipse { animation-delay: 2s; animation-duration: 2.8s; }
-
-.bulb-red ellipse {
-  fill: #e83660;
-  filter: drop-shadow(0 0 8px rgba(232, 54, 96, 0.9)) drop-shadow(0 0 18px rgba(197, 30, 72, 0.65));
+.gbulb-core {
+  fill: #ffffff;
+  opacity: 0.45;
 }
 
-.bulb-gold ellipse {
-  fill: var(--golden-lights);
-  filter: drop-shadow(0 0 8px rgba(255, 212, 119, 0.95)) drop-shadow(0 0 18px rgba(224, 165, 38, 0.7));
+.gbulb--red    { --glow: rgba(255, 58, 102, 0.92); }
+.gbulb--gold   { --glow: rgba(255, 212, 119, 0.94); }
+.gbulb--green  { --glow: rgba(28, 214, 134, 0.9); }
+.gbulb--yellow { --glow: rgba(255, 232, 84, 0.95); }
+.gbulb--white  { --glow: rgba(255, 248, 224, 0.95); }
+
+.ganim-glow    { --anim: gbulb-steady-glow; }
+.ganim-blink   { --anim: gbulb-soft-blink; }
+.ganim-breathe { --anim: gbulb-slow-breathe; }
+
+@keyframes gbulb-steady-glow {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.96);
+    filter: brightness(1.04) drop-shadow(0 0 6px var(--glow));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: brightness(1.22) drop-shadow(0 0 12px var(--glow));
+  }
 }
 
-.bulb-green ellipse {
-  fill: #17b377;
-  filter: drop-shadow(0 0 8px rgba(23, 179, 119, 0.9)) drop-shadow(0 0 18px rgba(8, 124, 80, 0.65));
+@keyframes gbulb-soft-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: brightness(1.25) drop-shadow(0 0 11px var(--glow));
+  }
+  45%, 58% {
+    opacity: 0.16;
+    transform: scale(0.76);
+    filter: brightness(0.68) drop-shadow(0 0 2px var(--glow));
+  }
 }
 
-.bulb-white ellipse {
-  fill: #fff7dc;
-  filter: drop-shadow(0 0 8px rgba(255, 247, 220, 0.95)) drop-shadow(0 0 16px rgba(255, 212, 119, 0.65));
-}
-
-@keyframes bulb-twinkle {
-  0%   { opacity: 0.74; }
-  100% { opacity: 1; }
+@keyframes gbulb-slow-breathe {
+  0%, 100% {
+    opacity: 0.34;
+    transform: scale(0.84);
+    filter: brightness(0.82) drop-shadow(0 0 3px var(--glow));
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.12);
+    filter: brightness(1.24) drop-shadow(0 0 13px var(--glow));
+  }
 }
 
 /* Corner Pine Boughs & Swaying Ornaments */
@@ -231,10 +253,9 @@ body:has(input:focus) .snow-layer i {
   width: 230px;
   height: 210px;
   pointer-events: none;
-  z-index: 8;
+  z-index: 7;
 }
 
-.corner-bough--tr { top: -2px; right: -2px; }
 .corner-bough--bl { bottom: -4px; left: -4px; }
 
 .corner-bough svg {
@@ -316,34 +337,49 @@ body:has(input:focus) .snow-layer i {
 /* BROTOTYPE Christmas Logo */
 .brand-row {
   position: relative;
-  z-index: 12;
+  z-index: 14;
   width: max-content;
+  margin: clamp(70px, 7.6vw, 138px) 0 0 clamp(32px, 5.1vw, 96px);
 }
 
 .brand {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   text-decoration: none;
 }
 
 .brand-logo-img {
   display: block;
-  width: clamp(175px, 16vw, 224px);
+  width: clamp(128px, 12.6vw, 210px);
   height: auto;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+}
+
+.brand-subtitle {
+  display: block;
+  padding-left: 12.5%;
+  margin-top: 3px;
+  font-size: clamp(0.42rem, 0.49vw, 0.58rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(234, 244, 255, 0.88);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 /* Learning Benefits Showcase */
 .benefits-showcase {
   position: relative;
-  z-index: 10;
+  z-index: 11;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding: 26px 0 8px;
+  gap: 18px;
+  padding: 12px 0 4px;
 }
 
 .benefits-heading {
@@ -506,9 +542,8 @@ body:has(input:focus) .snow-layer i {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 196px 32px 58px;
+  padding: 196px 32px 48px;
   overflow: hidden;
-  perspective: 1100px;
   background:
     radial-gradient(circle at 86% 82%, rgba(224, 165, 38, 0.22) 0%, transparent 32%),
     radial-gradient(circle at 18% 82%, rgba(185, 221, 248, 0.14) 0%, transparent 34%),
@@ -517,115 +552,125 @@ body:has(input:focus) .snow-layer i {
     linear-gradient(180deg, #051329 0%, var(--midnight-navy) 52%, #0a1f3f 100%);
 }
 
-/* Compulsory Top Validation Lights (Two Independent Strings) */
+/* Compulsory Validation Lights (Two Independent Strips Reacting to :valid) */
 .validation-lights-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 16;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  padding: 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
   pointer-events: none;
 }
 
 .lights {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(7, 26, 53, 0.72);
+  border: 1px solid rgba(185, 221, 248, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.right-wire-svg {
-  width: 100%;
-  max-width: 260px;
-  height: 54px;
-  overflow: visible;
+.vbulb-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 /* OFF initially */
-.vbulb ellipse {
-  fill: #1b3155;
-  stroke: rgba(185, 221, 248, 0.24);
-  stroke-width: 0.9;
-  transition: fill 0.35s ease, filter 0.35s ease, stroke 0.35s ease;
+.vbulb-row .vb {
+  position: relative;
+  display: block;
+  width: 7px;
+  height: 9px;
+  border-radius: 45% 45% 50% 50%;
+  background: radial-gradient(circle at 35% 32%, #2c4a7a 0%, #172b4d 78%);
+  border-top: 2px solid #9e6d18;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+  transition: background 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
 }
 
 .lights-tag {
-  margin-top: -5px;
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 800;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.11em;
   color: #8faac9;
-  background: rgba(7, 26, 53, 0.85);
-  border: 1px solid rgba(185, 221, 248, 0.2);
-  padding: 2px 9px;
-  border-radius: 999px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+  transition: color 0.35s ease;
+}
+
+body:has(#phone:valid) .lights-phone {
+  background: rgba(224, 165, 38, 0.14);
+  border-color: rgba(224, 165, 38, 0.72);
+  box-shadow: 0 0 16px rgba(255, 212, 119, 0.3);
 }
 
 body:has(#phone:valid) .lights-phone .lights-tag {
   color: var(--golden-lights);
-  background: rgba(224, 165, 38, 0.16);
-  border-color: var(--gold-rich);
-  box-shadow: 0 0 14px rgba(255, 212, 119, 0.4);
 }
 
-body:has(#phone:valid) .lights-phone .vb-a ellipse {
-  fill: #e83660;
-  stroke: #ffdce5;
-  filter: drop-shadow(0 0 6px rgba(197, 30, 72, 0.85));
+body:has(#phone:valid) .lights-phone .vb-a {
+  background: radial-gradient(circle at 35% 32%, #ff9ab3 0%, #e83660 65%, #9e1135 100%);
+  box-shadow: 0 0 8px rgba(232, 54, 96, 0.95);
+  filter: brightness(1.12) drop-shadow(0 0 5px rgba(232, 54, 96, 0.85));
 }
 
-body:has(#phone:valid) .lights-phone .vb-b ellipse {
-  fill: var(--golden-lights);
-  stroke: #fff7dc;
-  filter: drop-shadow(0 0 6px rgba(224, 165, 38, 0.9));
+body:has(#phone:valid) .lights-phone .vb-b {
+  background: radial-gradient(circle at 35% 32%, #fff8d6 0%, var(--golden-lights) 65%, #c48414 100%);
+  box-shadow: 0 0 8px rgba(255, 212, 119, 0.95);
+  filter: brightness(1.15) drop-shadow(0 0 5px rgba(224, 165, 38, 0.9));
 }
 
-body:has(#phone:valid) .lights-phone .vb-c ellipse {
-  fill: #14a66d;
-  stroke: #d7faec;
-  filter: drop-shadow(0 0 6px rgba(8, 124, 80, 0.85));
+body:has(#phone:valid) .lights-phone .vb-c {
+  background: radial-gradient(circle at 35% 32%, #8effd0 0%, #14a66d 65%, #07633f 100%);
+  box-shadow: 0 0 8px rgba(20, 166, 109, 0.92);
+  filter: brightness(1.12) drop-shadow(0 0 5px rgba(20, 166, 109, 0.85));
 }
 
-body:has(#phone:valid) .lights-phone .vb-d ellipse {
-  fill: #fff4c4;
-  stroke: var(--golden-lights);
-  filter: drop-shadow(0 0 6px rgba(255, 212, 119, 0.9));
+body:has(#phone:valid) .lights-phone .vb-d {
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #fff4c4 65%, #e3bd56 100%);
+  box-shadow: 0 0 8px rgba(255, 244, 196, 0.95);
+  filter: brightness(1.16) drop-shadow(0 0 5px rgba(255, 212, 119, 0.9));
+}
+
+body:has(#password:valid) .lights-password {
+  background: rgba(197, 30, 72, 0.2);
+  border-color: rgba(232, 54, 96, 0.72);
+  box-shadow: 0 0 16px rgba(197, 30, 72, 0.32);
 }
 
 body:has(#password:valid) .lights-password .lights-tag {
   color: #ffffff;
-  background: var(--christmas-red);
-  border-color: var(--christmas-red-deep);
-  box-shadow: 0 0 14px rgba(197, 30, 72, 0.4);
 }
 
-body:has(#password:valid) .lights-password .vb-a ellipse {
-  fill: var(--golden-lights);
-  stroke: #fff7dc;
-  filter: drop-shadow(0 0 6px rgba(224, 165, 38, 0.9));
+body:has(#password:valid) .lights-password .vb-a {
+  background: radial-gradient(circle at 35% 32%, #fff8d6 0%, var(--golden-lights) 65%, #c48414 100%);
+  box-shadow: 0 0 8px rgba(255, 212, 119, 0.95);
+  filter: brightness(1.15) drop-shadow(0 0 5px rgba(224, 165, 38, 0.9));
 }
 
-body:has(#password:valid) .lights-password .vb-b ellipse {
-  fill: #e83660;
-  stroke: #ffdce5;
-  filter: drop-shadow(0 0 6px rgba(197, 30, 72, 0.85));
+body:has(#password:valid) .lights-password .vb-b {
+  background: radial-gradient(circle at 35% 32%, #ff9ab3 0%, #e83660 65%, #9e1135 100%);
+  box-shadow: 0 0 8px rgba(232, 54, 96, 0.95);
+  filter: brightness(1.12) drop-shadow(0 0 5px rgba(232, 54, 96, 0.85));
 }
 
-body:has(#password:valid) .lights-password .vb-c ellipse {
-  fill: #fff4c4;
-  stroke: var(--golden-lights);
-  filter: drop-shadow(0 0 6px rgba(255, 212, 119, 0.9));
+body:has(#password:valid) .lights-password .vb-c {
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #fff4c4 65%, #e3bd56 100%);
+  box-shadow: 0 0 8px rgba(255, 244, 196, 0.95);
+  filter: brightness(1.16) drop-shadow(0 0 5px rgba(255, 212, 119, 0.9));
 }
 
-body:has(#password:valid) .lights-password .vb-d ellipse {
-  fill: #14a66d;
-  stroke: #d7faec;
-  filter: drop-shadow(0 0 6px rgba(8, 124, 80, 0.85));
+body:has(#password:valid) .lights-password .vb-d {
+  background: radial-gradient(circle at 35% 32%, #8effd0 0%, #14a66d 65%, #07633f 100%);
+  box-shadow: 0 0 8px rgba(20, 166, 109, 0.92);
+  filter: brightness(1.12) drop-shadow(0 0 5px rgba(20, 166, 109, 0.85));
 }
 
 /* ==========================================================================
@@ -636,9 +681,10 @@ body:has(#password:valid) .lights-password .vb-d ellipse {
   top: 0;
   left: 0;
   right: 0;
-  height: 195px;
+  height: 215px;
   pointer-events: none;
-  z-index: 14;
+  z-index: 8;
+  perspective: 1100px;
   transform-style: preserve-3d;
 }
 
@@ -716,13 +762,13 @@ body:has(#password:valid) .lights-password .vb-d ellipse {
 }
 
 /* Staggered horizontal positions, string lengths & gentle swing timings */
-.orn-react  { left: 17%; --str: 106px; animation-duration: 4.8s; animation-delay: -0.4s; }
-.orn-js     { left: 28%; --str: 78px;  animation-duration: 5.4s; animation-delay: -1.6s; }
-.orn-python { left: 39%; --str: 112px; animation-duration: 4.4s; animation-delay: -2.7s; }
-.orn-django { left: 49%; --str: 70px;  animation-duration: 5.8s; animation-delay: -0.9s; }
-.orn-node   { left: 59%; --str: 104px; animation-duration: 5s;   animation-delay: -3.2s; }
-.orn-ts     { left: 70%; --str: 80px;  animation-duration: 4.6s; animation-delay: -1.9s; }
-.orn-git    { left: 80%; --str: 110px; animation-duration: 5.5s; animation-delay: -2.3s; }
+.orn-react  { left: 13%;   --str: 126px; animation-duration: 4.8s; animation-delay: -0.4s; }
+.orn-js     { left: 22.5%; --str: 112px; animation-duration: 5.4s; animation-delay: -1.6s; }
+.orn-python { left: 32%;   --str: 134px; animation-duration: 4.4s; animation-delay: -2.7s; }
+.orn-django { left: 41.5%; --str: 106px; animation-duration: 5.8s; animation-delay: -0.9s; }
+.orn-node   { left: 51%;   --str: 128px; animation-duration: 5s;   animation-delay: -3.2s; }
+.orn-ts     { left: 60.5%; --str: 110px; animation-duration: 4.6s; animation-delay: -1.9s; }
+.orn-git    { left: 70%;   --str: 134px; animation-duration: 5.5s; animation-delay: -2.3s; }
 
 @keyframes orn-pendulum {
   0%   { transform: rotate(-4deg) rotateY(-8deg); }
@@ -1216,7 +1262,7 @@ body:has(#password:valid) .lights-password .vb-d ellipse {
   }
 
   .login-side {
-    padding: 180px 24px 120px;
+    padding: 186px 24px 120px;
   }
 }
 
@@ -1228,13 +1274,21 @@ body:has(#password:valid) .lights-password .vb-d ellipse {
   .festive-side {
     min-height: auto;
     border-radius: 0 0 28px 28px;
-    padding: 22px 18px 26px;
-    gap: 16px;
+    padding: 20px 18px 24px;
+    gap: 14px;
   }
 
-  .corner-bough--tr {
-    width: 140px;
-    height: 130px;
+  .brand-row {
+    margin: clamp(34px, 7.4vw, 66px) 0 0 clamp(22px, 5.4vw, 52px);
+  }
+
+  .brand-logo-img {
+    width: clamp(134px, 19.5vw, 176px);
+  }
+
+  .brand-subtitle {
+    font-size: clamp(0.42rem, 0.78vw, 0.56rem);
+    letter-spacing: 0.1em;
   }
 
   .corner-bough--bl,
@@ -1245,14 +1299,26 @@ body:has(#password:valid) .lights-password .vb-d ellipse {
   }
 
   .benefits-showcase {
-    padding: 14px 0 4px;
+    padding: 10px 0 4px;
     gap: 16px;
   }
 
   .login-side {
     min-height: auto;
-    padding: 175px 20px 28px;
+    padding: 158px 20px 28px;
   }
+
+  .ornament-ceiling {
+    height: 150px;
+  }
+
+  .orn-react  { --str: 88px; }
+  .orn-js     { --str: 74px; }
+  .orn-python { --str: 92px; }
+  .orn-django { --str: 72px; }
+  .orn-node   { --str: 90px; }
+  .orn-ts     { --str: 76px; }
+  .orn-git    { --str: 94px; }
 
   .tree-scene {
     position: relative;
@@ -1275,16 +1341,21 @@ body:has(#password:valid) .lights-password .vb-d ellipse {
 
 @media (max-width: 480px) {
   .festive-side {
-    padding: 18px 14px 20px;
+    padding: 16px 14px 18px;
     border-radius: 0 0 24px 24px;
   }
 
-  .left-garland {
-    height: 92px;
+  .brand-row {
+    margin: 32px 0 0 20px;
   }
 
   .brand-logo-img {
-    width: 162px;
+    width: 134px;
+  }
+
+  .brand-subtitle {
+    font-size: 0.42rem;
+    letter-spacing: 0.09em;
   }
 
   .benefits-showcase {
@@ -1320,26 +1391,35 @@ body:has(#password:valid) .lights-password .vb-d ellipse {
   .info-card p  { font-size: 0.76rem; }
 
   .login-side {
-    padding: 148px 16px 24px;
+    padding: 128px 16px 24px;
   }
 
   .validation-lights-bar {
     gap: 8px;
-    padding: 0 10px;
+    margin-bottom: 14px;
   }
 
-  .right-wire-svg {
-    height: 38px;
+  .lights {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .vbulb-row {
+    gap: 4px;
+  }
+
+  .vbulb-row .vb {
+    width: 6px;
+    height: 8px;
   }
 
   .lights-tag {
-    font-size: 0.52rem;
+    font-size: 0.5rem;
     letter-spacing: 0.08em;
-    padding: 2px 6px;
   }
 
   .ornament-ceiling {
-    height: 135px;
+    height: 118px;
   }
 
   .orn-tile {
@@ -1356,13 +1436,13 @@ body:has(#password:valid) .lights-password .vb-d ellipse {
     height: 21px;
   }
 
-  .orn-react  { left: 6%;  --str: 74px; }
-  .orn-js     { left: 19%; --str: 56px; }
-  .orn-python { left: 32%; --str: 76px; }
-  .orn-django { left: 45%; --str: 54px; }
-  .orn-node   { left: 58%; --str: 74px; }
-  .orn-ts     { left: 71%; --str: 58px; }
-  .orn-git    { left: 84%; --str: 76px; }
+  .orn-react  { left: 6%;  --str: 62px; }
+  .orn-js     { left: 19%; --str: 48px; }
+  .orn-python { left: 32%; --str: 64px; }
+  .orn-django { left: 45%; --str: 46px; }
+  .orn-node   { left: 58%; --str: 62px; }
+  .orn-ts     { left: 71%; --str: 50px; }
+  .orn-git    { left: 84%; --str: 64px; }
 
   .r-cane,
   .r-holly,
